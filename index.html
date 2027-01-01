@@ -305,7 +305,7 @@ kbd{font:9px "Press Start 2P";background:#221f3b;border:1px solid var(--ln);bord
 <section class="card fin" aria-labelledby="gvH">
   <h2 id="gvH">총정리 영상</h2>
   <p class="sub">말로 설명해 주는 10분 강의예요. 기본 조작부터 패링·콤보·역패링, 열다섯 검객의 특징과 상대법까지 차례대로 다뤄요. 자막이 있어서 소리 없이도 볼 수 있고, 아래 버튼으로 원하는 장부터 볼 수 있어요. (나레이션은 AI 음성)</p>
-  <video id="gVid" class="gvid" src="videos/guide.mp4?v=25" poster="videos/guide.jpg?v=25" controls playsinline preload="metadata" aria-label="패링 대전 총정리 영상"></video>
+  <video id="gVid" class="gvid" src="videos/guide.mp4?v=26" poster="videos/guide.jpg?v=26" controls playsinline preload="metadata" aria-label="패링 대전 총정리 영상"></video>
   <div class="chap" id="chap"></div>
 </section>
 <section class="card fin" aria-labelledby="dxH">
@@ -2724,7 +2724,7 @@ function openHelp(){if(LS.cur){LS.prev=null;lsEnd();}LPV={st:GM.st,paused};if(GM
 function closeHelp(){helpPage.hidden=true;document.body.classList.remove('lessonMode');try{$('gVid').pause();}catch(e){}const v=LPV;LPV=null;
   if(v&&v.st==='match'){paused=v.paused;pzB.hidden=false;if(mode==='play')$('pad').classList.add('on');setTag(GM.m&&GM.m.kind?GM.m.kind.toUpperCase():'MATCH');}else if(!v||v.st==='title'||v.st==='sim')toMenu();else if(v.st==='menu')toMenu();
   $('cv').scrollIntoView({behavior:'smooth',block:'center'});}
-const CHAP=[[0,"시작하며"],[26.5,"기본 조작"],[93.0,"패링과 가드"],[153.2,"질풍참과 필살"],[196.8,"연격과 공중 콤보"],[240.3,"역패링과 이탈"],[281.9,"판정과 실전 요령"],[334.7,"처음 다섯 검객"],[414.8,"달밤의 네 검객"],[473.2,"서쪽에서 온 여섯"],[560.7,"마무리 일섬"],[579.8,"연습 순서"]];// [초, 제목] — tools/guide/mix.py 가 내는 장 시각
+const CHAP=[[0,"시작하며"],[26.5,"기본 조작"],[93.0,"패링과 가드"],[153.2,"질풍참과 필살"],[196.8,"연격과 공중 콤보"],[240.3,"역패링과 이탈"],[284.1,"판정과 실전 요령"],[336.9,"처음 다섯 검객"],[417.1,"달밤의 네 검객"],[475.4,"서쪽에서 온 여섯"],[562.9,"마무리 일섬"],[582.0,"연습 순서"]];// [초, 제목] — tools/guide/mix.py 가 내는 장 시각
 function chapUI(){const el=$('chap');if(!el||el.dataset.ok)return;el.dataset.ok=1;el.innerHTML=CHAP.map((c,i)=>'<button data-t="'+c[0]+'"><b>'+String(Math.floor(c[0]/60)).padStart(2,'0')+':'+String(c[0]%60|0).padStart(2,'0')+'</b>'+c[1]+'</button>').join('');
   el.onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;const v=$('gVid');v.currentTime=+b.dataset.t;v.play().catch(()=>{});};}
 function syncSeg(){for(const b of $('modeSeg').children)b.setAttribute('aria-pressed',b.dataset.m===mode);$('pad').classList.toggle('on',mode==='play');}
