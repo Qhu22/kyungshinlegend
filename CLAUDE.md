@@ -24,6 +24,7 @@
 node tools/sim2.js            # 봇 대전 통계 + 마지막 줄 'det true' (결정론)
 node tools/lcheck.js > /tmp/lc.txt && diff tools/lc_baseline.txt /tmp/lc.txt   # 강의 회귀: 모두 done true, 의도한 차이만
 node tools/matrix.js 60000    # 15x15 상성 매트릭스 (인자 = 짝마다 돌릴 프레임 수, 많을수록 정확. 목표 45~56%). IDS=muk,ryu 로 일부만
+node tools/rptest.js 300       # 역패링 난이도 (사람 흉내 탈출률)
 node tools/mech.js            # 고유 규칙 단위 테스트
 NODE_PATH=$(npm root -g) node tools/hitfit.js   # 그려진 칼과 판정 상자 비교 (16 넘게 어긋난 기술 0)
 python3 tools/err.py          # 페이지 오류 (Playwright, 결과 [] 이면 정상)
@@ -79,6 +80,12 @@ Playwright는 로컬 서버 없이 route 가로채기로 파일을 서빙한다(
 - 아케이드: 처음 다섯에서 하나 + v2.4에서 하나 + 서양 둘 + 그림자 나
 - 온라인 버전 키 pds25
 
+
+## v2.5.1 (18차 검토 · docs/meeting-18.md)
+- 역패링: 링은 **3타째**부터(`rpn 3`), 예고 12F → 금색 **12F**(`rpw 12`, `rqf 24`). 보고 누르는 게 아니라 좁혀지는 링에 박자를 맞추는 기술. 위 v2.3의 2타째·16F는 옛 값
+- 난이도는 `node tools/rptest.js 300`으로 잼(사람 흉내 탈출률, `LAG=6`이면 온라인+휴대폰, 둘째 인자로 `'{"rpw":10}'`처럼 실험). 금색을 10F로 줄이면 지연이 있을 때 너무 어려움
+- 링(`drawRq`)은 타격 숫자보다 나중에 그림
+- 온라인 버전 키 pds26
 
 ## 강의 영상 (v2.5 기준 · tools/guide/)
 - `videos/guide.mp4` = 10분 · 1080p60 · 한국어 AI 나레이션 · 자막 내장. 장면마다 화면은 고정(카메라 이동 없음)

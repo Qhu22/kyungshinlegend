@@ -156,8 +156,9 @@ body.pfsOn{overflow:hidden}
     <p class="meta" id="lbNote">서버 없이 두 기기가 직접 연결돼요. 경기는 같은 입력을 같은 순서로 계산하는 결정론 방식이라, 주고받는 건 버튼 입력뿐이에요.</p>
   </div>
   <div class="lb2">
-    <h2>v2.5 업데이트</h2>
+    <h2>v2.5.1 업데이트</h2>
     <ul>
+      <li><b>역패링 조정</b> 링이 2타째가 아니라 3타째부터 떠요. 금색 시간은 0.27초에서 0.2초로 줄었으니, 좁혀지는 링에 박자를 맞춰 누르세요</li>
       <li><b>판정 손질</b> 칼이 그려진 곳과 맞는 곳을 열다섯 명 모두 맞췄어요. 바로 등 뒤에 붙은 상대에게는 J·K가 그쪽으로 나가요</li>
       <li><b>판정 표시</b> 연습 모드 일시정지에서 켜면 몸과 칼의 판정이 보여요</li>
       <li><b>엘로디</b> 치는 척 거두는 레이피어 결투가</li>
@@ -316,7 +317,7 @@ kbd{font:9px "Press Start 2P";background:#221f3b;border:1px solid var(--ln);bord
   <div><h3>조작 (PC)</h3><ul>
     <li><kbd>WASD</kbd> 이동·방향 &nbsp; <kbd>SPACE</kbd> 점프(2단)</li>
     <li><kbd>J</kbd> 누르는 즉시 공격 · 계속 누르면 강베기 차지</li>
-    <li><kbd>K</kbd> 특수 (기본기 적중 뒤 누르면 캔슬 연계)</li><li><kbd>L</kbd> 패링 · 계속 누르면 가드 · <kbd>SHIFT</kbd> 질풍참 · <kbd>U</kbd> 필살</li><li><kbd>J</kbd> 연타 = <b>연격 4타</b> (헛쳐도 이어짐) · 중간에 <kbd>W</kbd>+<kbd>J</kbd> 띄우기 → <kbd>J</kbd> 추격 도약 → 공중에서 <kbd>J</kbd> 연타 · 맞힌 뒤 <kbd>K</kbd> 캔슬</li><li><b>역패링</b>: 2타째부터 머리 위에 링 → 링이 닫혀 금색 <b>L!</b>이 되면 <kbd>L</kbd> · 일찍 누르면 한 번은 봐줘요</li><li>맞는 중 <kbd>SHIFT</kbd>: 질풍참 게이지가 꽉 차 있으면 <b>이탈</b></li>
+    <li><kbd>K</kbd> 특수 (기본기 적중 뒤 누르면 캔슬 연계)</li><li><kbd>L</kbd> 패링 · 계속 누르면 가드 · <kbd>SHIFT</kbd> 질풍참 · <kbd>U</kbd> 필살</li><li><kbd>J</kbd> 연타 = <b>연격 4타</b> (헛쳐도 이어짐) · 중간에 <kbd>W</kbd>+<kbd>J</kbd> 띄우기 → <kbd>J</kbd> 추격 도약 → 공중에서 <kbd>J</kbd> 연타 · 맞힌 뒤 <kbd>K</kbd> 캔슬</li><li><b>역패링</b>: 3타째부터 머리 위에 링 → 링이 닫혀 금색 <b>L!</b>이 되면 <kbd>L</kbd> · 일찍 누르면 한 번은 봐줘요</li><li>맞는 중 <kbd>SHIFT</kbd>: 질풍참 게이지가 꽉 차 있으면 <b>이탈</b></li>
     <li>손을 떼도 관성으로 미끄러져요. 발판 위에서 <kbd>S</kbd> 꾹 = 내려가기</li></ul></div>
   <div><h3>질풍참</h3><ul>
     <li>예비동작 동안 돌진 경로에 점선이 깜빡여요</li>
@@ -391,7 +392,7 @@ kbd{font:9px "Press Start 2P";background:#221f3b;border:1px solid var(--ln);bord
 // ===== SIM-START : 결정론 시뮬레이션 (렌더와 분리) =====
 const W=1280,H=720,FLOOR=600;
 const PLAT=[{x1:232,x2:504,y:440},{x1:776,x2:1048,y:440},{x1:512,x2:768,y:296}];
-const DEF={pw:8,pwh:22,pst:36,ddist:950,ddur:12,dst:18,dcd:3.5,dred:1.5,dpw:4,dwr:24,ddmg:13,cg:1.5,cdiff:6,kbg:.06,hsd:.95,dmax:1,rpn:2,rpw:16,rqf:28,rps:22,ug:1,spd:11,fric:.9,hs:1,slow:24,chg:14,trail:10,bot:.45};
+const DEF={pw:8,pwh:22,pst:36,ddist:950,ddur:12,dst:18,dcd:3.5,dred:1.5,dpw:4,dwr:24,ddmg:13,cg:1.5,cdiff:6,kbg:.06,hsd:.95,dmax:1,rpn:3,rpw:12,rqf:24,rps:22,ug:1,spd:11,fric:.9,hs:1,slow:24,chg:14,trail:10,bot:.45};
 const NRM={gN:1,gS:1,gS2:1,gS3:1,gS4:1,gU:1,gD:1,aN:1,aF:1,aB:1,aU:1,aD:1,aC:1};
 const NB={gN:1,gS:2,gU:4,gD:8,aN:16,aF:32,aB:64,aU:128,aD:256,gS2:512,gS3:1024,gS4:2048,aC:4096};
 // v2.3 연격: J를 마구 눌러도 4타까지 다다다닥 (찌르기·옆 베기 → 연격 이타 → 삼타 → 사타). 위·아래 공격은 따로 남겨 띄우기·하단으로 이어감
@@ -465,7 +466,7 @@ const CHS={
    sD:{n:'발묵(潑墨)',s:10,a:3,r:17,d:0,b:null,a0:-60,a1:80,pose:'wash',put:{k:'trap',sk:'wash',mk:'INK2',x:74,y:-17,w:236,h:34,dl:22,max:2}},
    INK:{n:'먹자국 · 개화',d:8,kx:2,ky:-13,st:28,qk:1},INK2:{n:'발묵 · 번짐',d:7,kx:3,ky:-12,st:26,qk:1},
    ULT:{n:'일필휘지'}}},
- soya:{n:'소야',hp:116,spd:1.06,hw:34,hh:65,fm:.94,dm:.96,ult:'lamp',ov:{
+ soya:{n:'소야',hp:118,spd:1.06,hw:34,hh:65,fm:.94,dm:.97,ult:'lamp',ov:{
    gN:{n:'초경(初更)',a0:10,a1:-8},gS:{n:'초경 베기',a0:70,a1:-50},gS2:{n:'이경(二更)',a0:-70,a1:60},gS3:{n:'삼경(三更)',a0:110,a1:-60},gS4:{n:'사경(四更)',a0:-150,a1:80},
    gU:{n:'등롱 치켜들기'},aD:{n:'파루(罷漏)'},
    sN:{n:'등불 걸기',s:7,a:3,r:11,d:0,b:null,a0:40,a1:40,pose:'hang',put:{k:'lamp',x:170,y:-34},alt:'sN2',ac:'lamp'},
@@ -518,7 +519,7 @@ const CHS={
    sU:{n:'늑대 솟구치기'},sD:{n:'대지 가르기'},
    AXE:{n:'던진 도끼',d:7,kx:4,ky:-6,st:22,qk:1},AXR:{n:'돌아온 도끼',d:5,kx:-5,ky:-8,st:22,qk:1},
    ULT:{n:'설랑 · 회오리 도끼'}}},
- edn:{n:'에드나',hp:114,spd:1.03,hw:35,hh:67,fm:.97,dm:1.11,gun:1,ult:'volley',ov:{
+ edn:{n:'에드나',hp:116,spd:1.03,hw:35,hh:67,fm:.97,dm:1.11,gun:1,ult:'volley',ov:{
    gN:{n:'칼끝 겨누기',thr:1,a0:-5,a1:2},gS:{n:'사브르',a0:-85,a1:35},gS2:{n:'되치기',a0:100,a1:-40},gS3:{n:'몰리네',a0:-150,a1:60},gS4:{n:'돌격 나팔',a0:-165,a1:85},
    gU:{n:'모자 날리기'},aD:{n:'말 위 찍기'},
    sN:{n:'사격',s:12,a:2,r:17,d:0,b:null,a0:70,a1:70,pose:'aim',use:1,put:{k:'shot',mk:'SHT',x:52,y:-45,w:36,h:14},alt:'sN2',ac:'noam'},
@@ -759,8 +760,8 @@ function upd(S,f,inp){
     case 'guard':f.gt++;if(!(held&4)){f.st='gdrop';f.t=0;}break;
     case 'gdrop':if(f.t>=8)endAct(f);break;
     case 'hit':
-      // v2.3 역패링: 2타째를 맞으면 머리 위에 링이 뜨고 12F(0.2초) 동안 좁혀짐 → 링이 닫히면 금색 'L!' 16F. 그 안에 L = 역패링
-      // 링이 뜬 걸 보고 0.2초 뒤에 눌러도, 금색으로 바뀐 걸 보고 0.2초 뒤에 눌러도 들어감. 링이 닫히기 전에 누르면 8F 쉬고 다시, 두 번째 헛누름은 잠김
+      // v2.5.1 역패링: 3타째를 맞으면 머리 위에 링이 뜨고 12F(0.2초) 동안 좁혀짐 → 링이 닫히면 금색 'L!' 12F(0.2초). 그 안에 L = 역패링
+      // 좁혀지는 링에 박자를 맞추는 게 기본. 금색을 보고 나서 누르면 늦기 쉬움(재는 도구 tools/rptest.js). 링이 닫히기 전에 누르면 8F 쉬고 다시, 두 번째 헛누름은 잠김
       if(f.rpc>0)f.rpc--;
       if(f.rq>0&&--f.rq===0&&!f.rpx)S.ev.push({k:'rqEnd',i:f.i});if(f.rq===C.rpw&&!f.rpx)S.ev.push({k:'rqZone',i:f.i});
       if((pr&4)&&!f.rpx&&!(f.rpc>0)){const o=S.p[1-f.i];
@@ -1112,12 +1113,12 @@ const LESSONS=[
    {lab:'마구 눌러도 4타',setup:S=>PL(S,500,560),p1:[['w',10],['mark',0],['cap','J 연타 — 다다다닥|누른 건 12F 기억해 두었다가 바로 다음 타'],...MJ(12),['w',40]]},
    {lab:'띄우고 · 날아올라 · 내리꽂기',p1:BIG},
    {lab:'슬로 리플레이',sp:.4,p1:BIG}]},
- {id:'g3',no:'3',tag:'GUIDE 3 / 6',title:'역패링 링',sub:'맞는 중에도 링을 보고 받아친다',stars:0,chips:[['2 HIT','링 등장'],['L!','금색에 L'],['STUN','반격']],
-  points:['2타째를 맞으면 머리 위에 링이 떠요','금색 L!이 되면 L · 0.27초 열려 있어 보고 눌러도 돼요','한 번 일찍은 봐줘요 · 두 번이면 잠김 · 강베기·필살엔 안 돼요'],
+ {id:'g3',no:'3',tag:'GUIDE 3 / 6',title:'역패링 링',sub:'맞는 중에도 링을 보고 받아친다',stars:0,chips:[['3 HIT','링 등장'],['L!','금색에 L'],['STUN','반격']],
+  points:['3타째를 맞으면 머리 위에 링이 떠요','링이 과녁에 닿는 박자에 L · 금색은 0.2초만 열려요','한 번 일찍은 봐줘요 · 두 번이면 잠김 · 강베기·필살엔 안 돼요'],
   setup:S=>PL(S,560,500),p2:VMASH,
   phases:[
    {lab:'링이 닫히면 L',setup:S=>PL(S,560,500),p1:[['u',(S,me)=>me.st==='hit'&&me.rq>0],['mark',0],['cap','링이 떴어요|바깥 링이 안쪽 과녁으로 좁혀져요'],['u',(S,me)=>me.rq>0&&me.rq<=C.rpw-3],['mark',1],['cap','금색 L! — 지금'],['p','L',3],['e','rparry'],['mark',2],['cap','역패링 — 때리던 쪽이 휘청|이제 내 차례'],['u',(S,me)=>me.gr&&(me.st==='idle'||me.st==='run')],NEAR,...HJ(),...HJ(),['w',50]]},
-   {lab:'슬로 리플레이',sp:.35,setup:S=>PL(S,560,500),p1:[['u',(S,me)=>me.st==='hit'&&me.rq>0],['mark',0],['cap','링 등장 — 12F 동안 좁혀짐'],['u',(S,me)=>me.rq>0&&me.rq<=C.rpw-3],['mark',1],['cap','금색 16F — 이 안에 L'],['p','L',3],['e','rparry'],['mark',2],['w',30]]},
+   {lab:'슬로 리플레이',sp:.35,setup:S=>PL(S,560,500),p1:[['u',(S,me)=>me.st==='hit'&&me.rq>0],['mark',0],['cap','링 등장 — 12F 동안 좁혀짐'],['u',(S,me)=>me.rq>0&&me.rq<=C.rpw-3],['mark',1],['cap','금색 12F — 이 안에 L'],['p','L',3],['e','rparry'],['mark',2],['w',30]]},
    {lab:'너무 일찍 → 한 번은 봐줘요',setup:S=>PL(S,560,500),p1:[['u',(S,me)=>me.st==='hit'&&me.rq>C.rpw+6],['cap','링이 닫히기 전에 L…|너무 일러요'],['p','L',2],['e','rpMiss'],['cap','8F 쉬고 다시|링은 아직 살아 있어요'],['u',(S,me)=>me.rq>0&&me.rq<=C.rpw-4&&!(me.rpc>0)],['p','L',3],['e','rparry'],['cap','두 번째에 성공 · 두 번 헛누르면 잠겨요'],['w',40]]}]},
  {id:'g4',no:'4',tag:'GUIDE 4 / 6',title:'알아 두면 이기는 룰',sub:'칼 맞댐 · 질풍참 튕겨내기 · 이탈',stars:0,chips:[['J=J','칼 맞댐'],['L','질풍참 패링'],['SHIFT','이탈']],
   points:['칼 맞댐: 피해 0 · 둘 다 질풍참 게이지 충전','질풍참은 기 모으는 소리를 듣고 패링','맞는 중 SHIFT = 이탈 · 질풍참 게이지를 다 써요','질풍참 → 차지 · 패링 → 질풍참 · 강베기 → 패링'],
@@ -1854,7 +1855,7 @@ function events(){
     if(e.k==='rqStart'){sfx('glint',.45,S.p[e.i].x);continue;}
     if(e.k==='rqZone'){const d=S.p[e.i];RG.push({x:d.x,y:d.y-44,r:6,l:12,c:AC});sfx('glint',1,d.x);continue;}
     if(e.k==='rpTry'){const d=S.p[e.i];RG.push({x:d.x,y:d.y-36,r:2,l:8,c:AC});continue;}
-    if(e.k==='rpMiss'){sfx('rpmiss',e.soft?.6:1,e.x);PU.push({t:e.unp?'✕ 막을 수 없음':e.soft?'너무 일러 · 번쩍 뒤에':'✕ 역패링 실패',x:e.x,y:e.y-30,l:44,c:e.soft?'#ffb070':'#8f8aa8',s:16});log(who(e.i)+' 역패링 '+(e.soft?'너무 이름 → 10F 뒤 다시':e.unp?'불가 — 강베기·필살은 못 받아냄':'빗나감')+(e.soft?'':' → 이번 콤보 동안 잠김'));continue;}
+    if(e.k==='rpMiss'){sfx('rpmiss',e.soft?.6:1,e.x);PU.push({t:e.unp?'✕ 막을 수 없음':e.soft?'너무 일러 · 번쩍 뒤에':'✕ 역패링 실패',x:e.x,y:e.y-30,l:44,c:e.soft?'#ffb070':'#8f8aa8',s:16});log(who(e.i)+' 역패링 '+(e.soft?'너무 이름 → 8F 뒤 다시':e.unp?'불가 — 강베기·필살은 못 받아냄':'빗나감')+(e.soft?'':' → 이번 콤보 동안 잠김'));continue;}
     // v2.4 새 검객 연출
     if(e.k==='feint'){sfx('glint',.6,e.x);GH.push({f:Object.assign({},S.p[e.i],{nocape:1}),l:14,c:'#ff9ab8'});PU.push({t:'페인트',x:e.x,y:e.y-96,l:26,c:'#ffb8cc',s:15});continue;}
     if(e.k==='shield'){stats.guard++;sfx('guard',1,e.x);sfx('armor',.8,e.x);burst(e.x,e.y,'#9fc4ff',14,8,2);burst(e.x,e.y,'#ffffff',6,5,1);PRG.push({x:e.x,y:e.y,l:18,c:'#9fc4ff',s:Math.random()});shake=Math.max(shake,2.5);PU.push({t:e.n>=3?'방패 가득!':'방패 '+e.n,x:e.x,y:e.y-56,l:38,c:e.n>=3?'#ffe27a':'#9fc4ff',s:16+e.n*2});log(who(e.i)+' <span class="c1">방패</span>로 '+e.name+' 받아냄 ('+e.n+'/3)');continue;}
@@ -1955,7 +1956,7 @@ function tick(){
   if(S.ev.length)events();
 }
 function line(c,x1,y1,x2,y2,w,col,al){c.globalAlpha=al;c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();}
-// v2.3 역패링 링: 2타째를 맞으면 뜨고, 12F 동안 바깥 링이 안쪽 과녁으로 좁혀짐 → 닫히면 16F 동안 금색 'L!'
+// v2.5.1 역패링 링: 3타째를 맞으면 뜨고, 12F 동안 바깥 링이 안쪽 과녁으로 좁혀짐 → 닫히면 12F 동안 금색 'L!'
 function drawRq(c,f){if(f.st!=='hit'||!(f.rq>0)||f.rpx)return;const pre=C.rqf-C.rpw,el=C.rqf-f.rq,cx0=f.x,cy0=f.y-46,R0=46;
   c.save();c.lineWidth=4;c.strokeStyle='rgba(255,255,255,.55)';c.beginPath();c.arc(cx0,cy0,R0,0,6.284);c.stroke();
   if(el<pre){const u=el/pre,R=R0+(1-u)*(1-u)*120;c.lineWidth=6;c.strokeStyle=f.rpc>0?'#ff9b7a':'#ffffff';c.globalAlpha=.35+.65*u;c.beginPath();c.arc(cx0,cy0,R,0,6.284);c.stroke();}
@@ -2006,8 +2007,9 @@ function render(t){
   const cine=!!X||S.uf>0;
   if(showLbl&&!cine&&!S.ul&&GM.st!=='title'&&!(!LS.cur&&(GM.st==='menu'||GM.st==='netsel')))for(const f of S.p){const[tx,col]=label(f);c.font='700 15px "Noto Sans KR"';c.textAlign='center';const w=c.measureText(tx).width+14,ly=f.y-116-(f.i&&Math.abs(A.x-B.x)<170&&Math.abs(A.y-B.y)<40?26:0);
     c.fillStyle='rgba(10,8,20,.78)';c.fillRect(f.x-w/2,ly-14,w,22);c.fillStyle=col;c.fillText(tx,f.x,ly+2);}
-  if(!cine&&!S.ul)for(const f of S.p){drawRq(c,f);drawBeat(c,f);}
+  if(!cine&&!S.ul)for(const f of S.p)drawBeat(c,f);
   if(!cine&&GM.st!=='title')for(const u of PU){c.globalAlpha=Math.min(1,u.l/16);c.font=u.s+'px "Press Start 2P"';c.textAlign='center';c.lineWidth=6;c.strokeStyle='#14111e';c.strokeText(u.t,u.x,u.y);c.fillStyle=u.c;c.fillText(u.t,u.x,u.y);}
+  c.globalAlpha=1;if(!cine&&!S.ul)for(const f of S.p)drawRq(c,f);// 타격 숫자에 L!이 가리지 않게 맨 앞
   c.globalAlpha=1;c.setTransform(s,0,0,s,0,0);
   if(!(X&&FT<X.dur-500)&&GM.st!=='title'&&!(!LS.cur&&(GM.st==='menu'||GM.st==='netsel')))hud(c);
   if(!cine&&(GM.st!=='title'||LS.cur))comboHud(c,LS.cur?230:162,LS.cur?1:0);
@@ -2676,7 +2678,7 @@ function arcCard(stage){GM.st='menu';pzB.hidden=true;$('pad').classList.remove('
   showScr('<p class="stg">STAGE '+(stage+1)+' / 5</p><img class="vsimg" src="'+cardImg(o.id,o.shadow?'shadow':null)+'" alt=""><h2 class="vs">VS <span style="color:'+col.tm+'">'+o.n+'</span></h2><p class="vsq">“'+o.line+'”</p><p class="mut">'+(o.shadow?'같은 검객 · 고수 AI':CHUI[o.id].role+' · '+CHUI[o.id].rule)+' · AI 패링 반응 '+Math.round(ARCB[stage]*100)+'%</p><button class="mb start" data-a="arcgo">대전 시작</button><button class="mb sm" data-a="menu">← 메뉴</button>');GM.arcStage=stage;}
 function toPause(){if(GM.st!=='match'||GM.over||(GM.m&&GM.m.kind==='online'))return;GM.st='pause';paused=true;const tr=GM.m.kind==='train';
   showScr('<h2>일시정지</h2><div class="mg">'+btn('계속하기','resume')+btn('처음부터','restart')+(tr?btn('더미: '+{idle:'가만히',guard:'가드',jump:'점프',bot:'봇처럼 반격'}[GM.dummy],'dummy','눌러서 바꾸기')+btn('필살 게이지: '+(GM.fullUlt?'항상 가득':'보통'),'ultg')+btn('판정 표시: '+(showBox?'켬':'끔'),'boxg','초록 몸 · 빨강 칼'):'')+btn('조작법','keys')+btn('메뉴로','menu')+'</div>');}
-function keysScr(back){showScr('<h2>조작법</h2><div class="keys"><p><kbd>WASD</kbd> 이동 · 방향</p><p><kbd>J</kbd> 공격 (방향+J로 기술 변화, 길게 누르면 강베기)</p><p><kbd>K</kbd> 특수기 (기본기 적중 뒤 캔슬)</p><p><b>콤보</b> 앞+<kbd>J</kbd> 연타 = 연참 3연격 · 기본기 적중 → 다른 방향+<kbd>J</kbd> 게틀링 · 올려베기 적중 → <kbd>SPACE</kbd> 공중 추격 · 공중 ↓<kbd>J</kbd> 급강하 찍기</p><p><b>맞는 중</b> <kbd>L</kbd> 역패링 (2타째부터 · 링이 금색 L!이 될 때 · 일찍 누르면 한 번은 봐줌) · <kbd>SHIFT</kbd> 이탈</p><p><kbd>L</kbd> 패링 · 길게 가드</p><p><kbd>SHIFT</kbd> 질풍참 (0.3초 기 모으기 → 발도)</p><p><kbd>SPACE</kbd> 점프 · <kbd>U</kbd> 필살 (게이지 100)</p><p><kbd>ESC</kbd> 일시정지 · <kbd>F</kbd> 전체화면</p></div><button class="mb" data-a="'+back+'">돌아가기</button>');}
+function keysScr(back){showScr('<h2>조작법</h2><div class="keys"><p><kbd>WASD</kbd> 이동 · 방향</p><p><kbd>J</kbd> 공격 (방향+J로 기술 변화, 길게 누르면 강베기)</p><p><kbd>K</kbd> 특수기 (기본기 적중 뒤 캔슬)</p><p><b>콤보</b> 앞+<kbd>J</kbd> 연타 = 연참 3연격 · 기본기 적중 → 다른 방향+<kbd>J</kbd> 게틀링 · 올려베기 적중 → <kbd>SPACE</kbd> 공중 추격 · 공중 ↓<kbd>J</kbd> 급강하 찍기</p><p><b>맞는 중</b> <kbd>L</kbd> 역패링 (3타째부터 · 링이 닫혀 금색 L!이 될 때 · 일찍 누르면 한 번은 봐줌) · <kbd>SHIFT</kbd> 이탈</p><p><kbd>L</kbd> 패링 · 길게 가드</p><p><kbd>SHIFT</kbd> 질풍참 (0.3초 기 모으기 → 발도)</p><p><kbd>SPACE</kbd> 점프 · <kbd>U</kbd> 필살 (게이지 100)</p><p><kbd>ESC</kbd> 일시정지 · <kbd>F</kbd> 전체화면</p></div><button class="mb" data-a="'+back+'">돌아가기</button>');}
 function resume(){GM.st='match';paused=false;hideScr();}
 function showResult(){GM.st='result';paused=true;const m=GM.m,w=S.p[GM.me||0].wins,l=S.p[1-(GM.me||0)].wins,win=w>l,st=GM.stat,watch=m.kind==='watch';
   const title=watch?(win?'청 AI 승리':'적 AI 승리'):win?'승리!':w===l?'무승부':'패배';
@@ -2774,7 +2776,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyF'&&!e.repeat&&document.activeEle
 // ===== 온라인 v2.2 기초: P2P(WebRTC · PeerJS 공용 중계) + 결정론 락스텝 =====
 // 서버 없이 두 브라우저가 직접 연결해요. 시뮬이 결정론이라 '입력만' 주고받으면 두 화면이 같은 경기를 그려요.
 // 각자 자기 입력을 D프레임 뒤 칸에 예약해 보내고, 상대 입력이 도착한 프레임까지만 진행(락스텝). #local 이면 같은 브라우저의 두 탭끼리(BroadcastChannel) 테스트
-const NETV='pds25',MMN=3,NET={on:false,me:0,tr:null,peer:null,inb:[new Map(),new Map()],D:3,stall:0,stallMs:0,ping:0,pings:[],st:'idle',code:'',pick:[null,null],ready:[0,0],re:[0,0],opp:'',hs:new Map(),desync:0,mm:null,timer:null,rec:{w:0,l:0}};
+const NETV='pds26',MMN=3,NET={on:false,me:0,tr:null,peer:null,inb:[new Map(),new Map()],D:3,stall:0,stallMs:0,ping:0,pings:[],st:'idle',code:'',pick:[null,null],ready:[0,0],re:[0,0],opp:'',hs:new Map(),desync:0,mm:null,timer:null,rec:{w:0,l:0}};
 const LOCALNET=location.hash==='#local';
 try{const r=JSON.parse(localStorage.getItem('pds-rec')||'null');if(r)NET.rec=r;}catch(e){}
 let NICK='검객'+(100+((Math.random()*900)|0));try{NICK=localStorage.getItem('pds-nick')||NICK;}catch(e){}
