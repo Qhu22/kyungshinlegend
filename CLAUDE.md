@@ -50,8 +50,8 @@ Playwright는 로컬 서버 없이 route 가로채기로 파일을 서빙한다(
 - 추격 도약 aC: 올려베기·승천베기 적중 뒤 J → 낙하 예측 비행, 콤보당 1회 · 공중 연격 ASTR aC→aN→aF→aD
 - 역패링 링: 2타째 피격 시 f.rq=C.rqf(28) → 12F 예고 → 금색 16F(C.rpw) 안에 L = rpDo(). 일찍 1회 8F 쉬고, 2회 잠금
 - 첫 화면 #intro 컷 연출(합성음), 메뉴 뒤엔 검객 숨김, 경기·강의 외엔 입력 0
-- 강의 페이지 = 총정리 영상 videos/guide.mp4 (g1~g6 녹화 후 ffmpeg concat) + 도감 + 조작 + 효과음. 시뮬레이터 UI는 #simKit에 숨김(녹화 도구용)
-- 영상 다시 만들기: python3 tools/rec.py g1 g2 g3 g4 g5 g6 → concat → CHAP 시각 갱신
+- 강의 페이지 = 총정리 영상 videos/guide.mp4 + 도감 + 조작 + 효과음. 시뮬레이터 UI는 #simKit에 숨김(녹화 도구용)
+- 영상 다시 만들기: 아래 '강의 영상' 절
 - 온라인 버전 키 pds23
 
 
@@ -67,7 +67,6 @@ Playwright는 로컬 서버 없이 route 가로채기로 파일을 서빙한다(
   - 자세는 기술의 `pose` → `MPX`. 새 pose를 쓰면 `MPX`에도 꼭 추가
 - 아케이드: 시작할 때 `arcDraw()`로 상대 넷을 뽑음(원래 둘 + 새 둘), 마지막은 그림자 나
 - 선택 화면 `.scr.sel`: 게임 화면 높이(cqh)에 맞춰 카드가 줄어듦
-- 총정리 영상 `guide.mp4`는 처음 다섯 명만 다룸
 - 온라인 버전 키 pds24
 
 
@@ -79,3 +78,9 @@ Playwright는 로컬 서버 없이 route 가로채기로 파일을 서빙한다(
 - 검객 열다섯 명. 새 검객을 더하면 `ROSTER`·`CHUI`·`FDN`·`FOPP`·`AORD`·`AIS`·`SG`·matrix.js의 ALL도 추가
 - 아케이드: 처음 다섯에서 하나 + v2.4에서 하나 + 서양 둘 + 그림자 나
 - 온라인 버전 키 pds25
+
+
+## 강의 영상 (v2.5 기준 · tools/guide/)
+- `videos/guide.mp4` = 10분 · 1080p60 · 한국어 AI 나레이션 · 자막 내장. 장면마다 화면은 고정(카메라 이동 없음)
+- 대본과 시연은 `tools/guide/scenes.js`에 함께 있다. 규칙·수치·기술을 바꾸면 여기 글도 고치고 다시 만들 것. 만드는 법은 `tools/guide/README.md`
+- 다시 만들면 `mix.py`가 내는 장 시각으로 index.html의 `CHAP`도 바꿀 것
