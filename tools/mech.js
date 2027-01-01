@@ -52,4 +52,38 @@ const J=F(0,0,1),Kk=F(0,0,2),L=F(0,0,4),U=F(0,0,32);
   const r=play([id,'std'],400,400+D,{2:U},{},420,S=>{S.p[0].um=100;});const hp=120-r.S.p[1].hp;ok('10 '+T.KIT(id).ULT.n+' 합계 35',hp===35&&r.of('ultFinal',0).length===1,hp+' · '+r.of('ultSlash',0).length+'타');
   const g=play([id,'std'],400,400+D,{2:U},S=>S.fr>30?L:Z,300,S=>{S.p[0].um=100;});ok('10 '+T.KIT(id).ULT.n+' 가드',g.of('ultHit',0).length===0&&g.S.p[1].hp>=100,120-g.S.p[1].hp);
   const m=play([id,'std'],200,1200,{2:U},{},300,S=>{S.p[0].um=100;});ok('10 '+T.KIT(id).ULT.n+' 헛침 뒤 복귀',m.of('ultMiss',0).length===1&&m.S.p[0].st==='idle');}}
-console.log(FAIL.length?'FAIL '+FAIL.length+': '+FAIL.join(', '):'v2.4 mech all ok');
+// ===== v2.5 판정 + 서양 검객 여섯 (17차 회의) =====
+{// 11 중립 공격은 바로 뒤에 붙은 상대 쪽으로 돌아섬. 방향을 누르면 그대로
+ const back=S=>{S.p[0].face=-1;S.p[1].face=-1;};
+ let r=play(['ryu','std'],500,560,{2:J},{},20,back);ok('11a 등 뒤 상대에게 J',r.of('hit',0).length===1&&r.S.p[0].face===1);
+ r=play(['ryu','std'],500,720,{2:J},{},20,back);ok('11b 멀면 돌지 않음',r.S.p[0].face===-1);}
+{// 12 엘로디 페인트: 선딜에 K → 공격 취소, 다음 공격 −2F
+ let r=play(['elo','std'],500,575,{2:F(1,0,1),5:Kk},{},40);ok('12a 선딜에 K = 페인트',r.of('feint',0).length===1&&r.of('hit',0).length===0);
+ r=play(['elo','std'],500,575,{2:F(1,0,1),5:Kk,9:J},{},40);const a=r.of('hit',0)[0],b=play(['elo','std'],500,575,{9:J},{},40).of('hit',0)[0];ok('12b 페인트 뒤 공격 2F 빠름',a&&b&&b.fr-a.fr===2,a&&b&&a.fr+'F vs '+b.fr+'F');
+ r=play(['elo','ryu'],500,575,{2:F(1,0,1),5:Kk,22:J},{6:L},60);ok('12c 헛친 패링을 벌함',r.of('counter',0).length===1);}
+{// 13 아르노 방패: 앞만 막고 쌓임, 강베기에 부서짐, 쌓일수록 셈, 세 칸이면 기절
+ const hold=S=>S.fr>=2&&S.fr<46?Kk:Z;let r=play(['arn','std'],500,560,hold,{10:J,30:J},60);ok('13a 앞 공격을 피해 없이 막음',r.of('shield',0).length===2&&r.S.p[0].hp===r.S.p[0].hpM,r.S.p[0].shc+'칸');
+ const at=(key,x)=>S=>{const a=S.p[0],d=S.p[1],K2=T.KIT('arn');Object.assign(a,{face:1,st:'atk',key:'sN',mv:K2.sN,su:4,t:5});Object.assign(d,{x,px:x,face:x<a.x?1:-1,st:'atk',key,mv:T.KIT('std')[key],su:12,t:0,cdmg:16});};
+ r=play(['arn','std'],500,560,()=>Kk,{},40,at('gS',440));ok('13a2 등 뒤는 못 막음',r.of('hit',1).length===1&&r.of('shield',0).length===0);
+ r=play(['arn','std'],500,560,()=>Kk,{},40,at('CH',560));ok('13b 강베기는 방패를 부숨',r.of('crush',1).length===1);
+ const q=n=>play(['arn','std'],500,560,{2:F(1,0,2)},{},60,S=>{S.p[0].shc=n;}),d=[0,1,2,3].map(n=>q(n)),D=d.map(r=>(r.of('hit',0)[0]||{}).dmg);ok('13c 쌓인 만큼 셈',D[0]<D[1]&&D[1]<D[2]&&D[2]<D[3],D.join(' < '));ok('13d 세 칸이면 기절',d[3].of('stagger',0).length===1&&d[2].of('stagger',0).length===0);}
+{// 14 바르그 도끼: 나가며 한 번, 돌아오며 한 번. 패링하면 박히고 주우러 감
+ let r=play(['vag','std'],300,520,{2:Kk},{},120);ok('14a 갈 때·올 때 두 번',r.of('hit',0).length===2&&r.of('axeCatch',0).length===1,r.of('hit',0).map(e=>e.name).join(' · '));
+ r=play(['vag','std'],300,520,{2:Kk},S=>S.ent[0]&&Math.abs(S.ent[0].x-S.p[1].x)<70?L:Z,100);ok('14b 패링하면 땅에 박힘',r.of('trapParry',1).length===1&&r.S.ent[0]&&r.S.ent[0].md===2);
+ r=play(['vag','std'],300,1100,{2:Kk,24:Kk},{},60);ok('14c K로 불러들임',r.S.p[0].ax===0&&r.of('axeCatch',0).length===1);}
+{// 15 에드나: 두 발, 패링하면 되돌아감, 비면 재장전
+ let r=play(['edn','std'],300,620,{2:Kk},{},40);ok('15a 탄환 적중',r.of('hit',0).length===1&&r.S.p[0].am===1);
+ r=play(['edn','std'],300,620,{2:Kk},S=>S.ent[0]&&S.p[1].x-S.ent[0].x<95?L:Z,80);ok('15b 패링하면 되쏨',r.of('shotBack',1).length===1&&r.of('hit',1).length===1);
+ r=play(['edn','std'],300,1200,{2:Kk,60:Kk,110:Kk},{},170);ok('15c 세 번째 K = 재장전',r.of('reload',0).length===1&&r.S.p[0].am===2);}
+{// 16 모르트: 세 번 맞히면 혼불, 주인이 닿으면 회복, 상대가 닿으면 꺼짐
+ const jab=S=>S.fr%40===2?J:Z;let r=play(['mor','std'],500,570,jab,{},140,S=>{S.p[0].hp=80;});ok('16a 세 번째 적중에 혼불',r.of('soul',0).length>=1);
+ const put=x=>S=>{S.p[0].hp=80;S.ent.push({k:'soul',sk:'soul',mk:'SOL',ch:'mor',i:0,x,y:566,w:40,h:40,t:0,dl:0,hd:0,md:0,vx:0,face:1});};
+ r=play(['mor','std'],500,900,{},{},40,put(505));ok('16b 주인이 닿으면 체력 +3',r.of('soulEat',0).length===1&&r.S.p[0].hp===83);r=play(['mor','std'],500,900,{},{},40,put(900));ok('16c 상대가 닿으면 꺼짐',r.of('soulOut',0).length===1&&r.S.p[0].hp===80);
+ r=play(['mor','std'],400,620,{2:Kk},{},80,S=>{put(760)(S);S.ent[0].t=1;});ok('16d 거두기: 길에 있는 상대를 벰',r.of('hit',0).some(e=>e.name==='혼불')&&r.of('soulEat',0).length===1);}
+{// 17 피네: 태엽 뒤 세 번은 잔상이 한 번 더 벰. 맞으면 사라짐
+ let r=play(['pin','std'],500,1100,{2:Kk},{},40);ok('17a 태엽 세 칸',r.S.p[0].ec===3);
+ r=play(['pin','std'],500,570,{2:J},{},60,S=>{S.p[0].ec=3;});ok('17b 잔상이 한 번 더',r.of('hit',0).length===2&&r.S.p[0].ec===2,r.of('hit',0).map(e=>e.fr+'F '+e.name).join(' · '));
+ r=play(['pin','std'],500,560,{},{2:J},60,S=>{S.ent.push({k:'trap',sk:'echo',mk:'ECH',ch:'pin',i:0,x:560,y:560,w:80,h:60,t:0,dl:20,hd:0,face:1,key:'gN',gx:500,gy:600});});ok('17c 맞으면 잔상이 사라짐',r.of('inkFade',0).length===1);}
+for(const id of ['elo','arn','vag','edn','mor','pin']){const r=play([id,'std'],400,620,{2:U},{},420,S=>{S.p[0].um=100;}),hp=120-r.S.p[1].hp,nm=T.KIT(id).ULT.n;ok('18 '+nm+' 합계 35',hp===35&&r.of('ultFinal',0).length===1,hp+' · '+r.of('ultSlash',0).length+'타');
+ const g=play([id,'std'],400,620,{2:U},S=>S.fr>30?L:Z,300,S=>{S.p[0].um=100;});ok('18 '+nm+' 가드',g.of('ultHit',0).length===0&&g.S.p[1].hp>=100);const m=play([id,'std'],200,1200,{2:U},{},300,S=>{S.p[0].um=100;});ok('18 '+nm+' 헛침 뒤 복귀',m.of('ultMiss',0).length===1&&m.S.p[0].st==='idle');}
+console.log(FAIL.length?'FAIL '+FAIL.length+': '+FAIL.join(', '):'mech all ok');
