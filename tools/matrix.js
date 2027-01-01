@@ -1,6 +1,6 @@
 // 상성 매트릭스: node tools/matrix.js [프레임=200000] [noai]  · IDS=muk,soya 로 일부만 · PT/PA 로 키트/봇 값을 바꿔 실험. 대진을 코어 수만큼 나눠 동시에 돌림
 const fs=require('fs'),os=require('os'),W=require('worker_threads'),path=require('path');
-const ALL='ryu,sera,muh,haru,rian,muk,soya,gaon,byeo'.split(','),ids=(process.env.IDS||ALL.join()).split(','),N=+process.argv[2]||200000,noai=process.argv[3]==='noai';
+const ALL='ryu,sera,muh,haru,rian,muk,soya,gaon,byeo,elo,arn,vag,edn,mor,pin'.split(','),ids=(process.env.IDS||ALL.join()).split(','),N=+process.argv[2]||200000,noai=process.argv[3]==='noai';
 if(W.isMainThread){
   const jobs=[];for(const a of ids)for(const b of ids)for(const sw of[0,1])jobs.push([a,b,sw]);
   const res={},ev={},tot={};let live=0;for(const a of ids)tot[a]=[0,0];
@@ -19,7 +19,7 @@ if(W.isMainThread){
   const T=new Function(src.slice(src.indexOf('// ===== SIM-START'),src.indexOf('// ===== SIM-END'))+';return {mkS,step,C,AIS,CHS};')();
   const PT=JSON.parse(process.env.PT||'{}'),PA=JSON.parse(process.env.PA||'{}');for(const k in PT)Object.assign(T.CHS[k],PT[k]);for(const k in PA)Object.assign(T.AIS[k],PA[k]);
   if(noai)for(const k in T.AIS)T.AIS[k]={rng:110,agg:1};
-  const KEEP={armor:1,armorBreak:1,stance:1,cntBreak:1,rparry:1,trapCut:1,inkFade:1,trapParry:1,lampStep:1,lampOut:1,beat:1,beatMax:1,quench:1};
+  const KEEP={armor:1,armorBreak:1,stance:1,cntBreak:1,rparry:1,trapCut:1,inkFade:1,trapParry:1,lampStep:1,lampOut:1,beat:1,beatMax:1,quench:1,feint:1,shield:1,stagger:1,axeCatch:1,shotBack:1,soulEat:1,soulOut:1,wind:1,reload:1};
   W.parentPort.on('message',j=>{if(!j){process.exit(0);}
     const[a,b,sw]=j,S=T.mkS(sw?[b,a]:[a,b]),ev={};let wa=0,wb=0;S.seed=1234+ALL.indexOf(a)*7+ALL.indexOf(b)*13+sw;
     for(let n=0;n<N;n++){T.step(S,[null,null]);for(const e of S.ev){if(e.k==='ko')(sw?e.i===1:e.i===0)?wa++:wb++;

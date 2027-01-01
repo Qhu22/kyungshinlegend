@@ -23,8 +23,9 @@
 ```
 node tools/sim2.js            # 봇 대전 통계 + 마지막 줄 'det true' (결정론)
 node tools/lcheck.js > /tmp/lc.txt && diff tools/lc_baseline.txt /tmp/lc.txt   # 강의 회귀: 모두 done true, 의도한 차이만
-node tools/matrix.js 400      # 9x9 상성 매트릭스, 코어를 나눠 씀 (목표 45~56%). IDS=muk,ryu 로 일부만
+node tools/matrix.js 60000    # 15x15 상성 매트릭스 (인자 = 짝마다 돌릴 프레임 수, 많을수록 정확. 목표 45~56%). IDS=muk,ryu 로 일부만
 node tools/mech.js            # 고유 규칙 단위 테스트
+NODE_PATH=$(npm root -g) node tools/hitfit.js   # 그려진 칼과 판정 상자 비교 (16 넘게 어긋난 기술 0)
 python3 tools/err.py          # 페이지 오류 (Playwright, 결과 [] 이면 정상)
 python3 tools/rec.py s1 s2    # 강의 영상 재녹화 → videos/<id>.mp4 (ffmpeg 필요)
 ```
@@ -68,3 +69,13 @@ Playwright는 로컬 서버 없이 route 가로채기로 파일을 서빙한다(
 - 선택 화면 `.scr.sel`: 게임 화면 높이(cqh)에 맞춰 카드가 줄어듦
 - 총정리 영상 `guide.mp4`는 처음 다섯 명만 다룸
 - 온라인 버전 키 pds24
+
+
+## v2.5 (17차 회의 · docs/meeting-17.md)
+- **판정은 굽는다**: 기술의 칼 상자는 `HBX` 표(`/*HBX*/` 사이, 자동 생성 · 손대지 말 것)에서 온다. 외형·자세·무기·발생 프레임(a0/a1)을 바꾸면 `node tools/hitfit.js --write [id…]`로 다시 굽고 lcheck까지 확인. 체력·피해만 바꾸면 필요 없음
+  - `m.b` 상자, `m.bt` 위쪽 상자, `m.bp` 시간별 상자 → `bxs(f)`/`hbs`. 판정 표시는 `boxg`(연습 일시정지)
+  - 중립 J·K는 가까운 등 뒤 상대 쪽으로 돌아섬(`autoFace`)
+- 서양 검객 여섯(자체 창작): 엘로디 `elo`(페인트 `f.fe`), 아르노 `arn`(방패 `f.shc`), 바르그 `vag`(도끼 `f.ax`, ent axe), 에드나 `edn`(탄 `f.am`, ent shot), 모르트 `mor`(혼불 ent soul), 피네 `pin`(태엽 `f.ec`, trap `echo`)
+- 검객 열다섯 명. 새 검객을 더하면 `ROSTER`·`CHUI`·`FDN`·`FOPP`·`AORD`·`AIS`·`SG`·matrix.js의 ALL도 추가
+- 아케이드: 처음 다섯에서 하나 + v2.4에서 하나 + 서양 둘 + 그림자 나
+- 온라인 버전 키 pds25
